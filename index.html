@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Pemberantasan Jentik Nyamuk - 3M Plus</title>
+    <style>
+        :root {
+            --primary: #0f5c4c;
+            --primary-light: #1a826c;
+            --secondary: #e8f5f1;
+            --accent: #d9534f;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 4.5rem 1.5rem;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 0 auto 1.8rem;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Container Umum */
+        section {
+            padding: 4rem 5%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Pengertian & Siklus */
+        .info-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary);
+            margin-bottom: 2.5rem;
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .cycle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .cycle-card {
+            background: var(--secondary);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .cycle-step {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Bahaya Jentik Nyamuk */
+        .danger-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .danger-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent);
+        }
+
+        .danger-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+
+        /* Tempat Berkembang Biak */
+        .breeding-bg {
+            background-color: var(--secondary);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+        }
+
+        .breeding-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .breeding-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .breeding-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+            font-size: 1.1rem;
+        }
+
+        .breeding-card ul {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* Metode 3M Plus */
+        .m3-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .m3-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .m3-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .m3-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .m3-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Aksi Plus */
+        .plus-container {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 14px;
+        }
+
+        .plus-container h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .plus-item {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1.2rem;
+            border-radius: 10px;
+        }
+
+        .plus-item h4 {
+            margin-bottom: 0.4rem;
+            color: #a7f3d0;
+        }
+
+        /* Interaktif Checklist Mandiri */
+        .checklist-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+        }
+
+        .check-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        #check-result {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Peran Masyarakat & Kesimpulan */
+        .role-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .role-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .conclusion-banner {
+            background: var(--secondary);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .conclusion-banner h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="logo">Cegah DBD • 3M Plus</div>
+        <ul class="nav-links">
+            <li><a href="#pengertian">Pengertian</a></li>
+            <li><a href="#bahaya">Bahaya</a></li>
+            <li><a href="#sarang">Tempat Bersarang</a></li>
+            <li><a href="#metode-3m">Metode 3M Plus</a></li>
+            <li><a href="#peran">Peran Masyarakat</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header>
+Memberantas Jentik Nyamuk dengan 3M Plus
+Rumah bebas jentik, keluarga sehat tanpa Demam Berdarah Dengue (DBD). Jangan beri ruang bagi nyamuk Aedes aegypti untuk berkembang biak di sekitar kita.
+Pelajari Langkah 3M Plus
+Mengenal Jentik Nyamuk & Siklus Hidupnya
+Memahami fase pertumbuhan nyamuk membantu kita memutus rantai penularan sejak dini.
+Apa itu Jentik Nyamuk?
+Jentik nyamuk merupakan tahap atau fase larva dalam siklus hidup nyamuk sebelum berkembang menjadi kepompong (pupa) dan nyamuk dewasa. Nyamuk Aedes aegypti adalah jenis nyamuk yang menjadi vektor utama penular virus dengue penyebab penyakit Demam Berdarah Dengue (DBD).
+1
+Telur
+Diletakkan nyamuk betina di dinding wadah penampungan air bersih.
+2
+Jentik (Larva)
+Fase aktif di dalam air sebelum berubah menjadi kepompong.
+3
+Kepompong (Pupa)
+Fase istirahat di air sebelum kulit kepompong pecah menjadi nyamuk.
+4
+Nyamuk Dewasa
+Metamorfosis sempurna ini berlangsung total selama 7 hingga 10 hari.
+Bahaya Jentik Nyamuk bagi Kesehatan
+Jentik yang dibiarkan tumbuh akan menjadi nyamuk dewasa pembawa virus berbahaya.
+Vektor Penyakit Virus
+Jentik dari spesies Aedes aegypti dan Aedes albopictus akan tumbuh menjadi nyamuk dewasa yang menularkan virus DBD, Zika, dan Chikungunya.
+Penularan Cepat
+Virus dengue ditularkan secara langsung ke manusia melalui gigitan nyamuk Aedes betina yang telah terinfeksi.
+Risiko Komplikasi Fatal
+Infeksi DBD berisiko tinggi karena dapat memicu gejala renjatan (shock), pendarahan hebat, hingga kematian.
+Tempat Berpotensi Sarang Jentik
+Nyamuk Aedes sangat menyukai genangan air bersih atau air jernih untuk bertelur.
+1. Penampungan Air Rumah
+• Bak mandi dan WC
+• Drum atau tong air hujan
+• Ember dan tandon air
+• Tempat penampungan air minum
+2. Wadah Hiasan & Peliharaan
+• Vas bunga berisi air
+• Tatakan pot tanaman
+• Mangkuk air minum hewan peliharaan
+3. Barang Bekas Luar Rumah
+• Kaleng dan botol bekas
+• Ban bekas tidak terpakai
+• Ember pecah dan sampah plastik yang menampung hujan
+4. Saluran Lingkungan
+• Parit atau selokan tersumbat
+• Genangan air tidak terduga
+• Kebun atau taman kurang terawat
+Cara Memberantas Jentik: Metode 3M Plus
+Pemberantasan Sarang Nyamuk (PSN) secara rutin dan berkelanjutan untuk memutus rantai penularan DBD.
+M Pertama
+1. Menguras
+Menguras dan menyikat dinding tempat penampungan air (bak mandi, ember, vas bunga) secara rutin minimal seminggu sekali untuk membasmi telur dan jentik yang menempel.
+M Kedua
+2. Menutup Rapat
+Menutup rapat-rapat tempat penampungan air (drum, gentong, tandon air) agar nyamuk tidak dapat masuk untuk bertelur di dalamnya.
+M Ketiga
+3. Mendaur Ulang
+Memanfaatkan kembali atau mendaur ulang barang bekas bernilai ekonomis (menjadi pot, celengan, tempat pensil), serta membuang atau mengubur barang bekas yang dapat menampung air hujan.
+Aksi "Plus" untuk Perlindungan Ekstra
+
+
+Predator Alami
+Memelihara ikan pemakan jentik (seperti ikan cupang atau tempalo) di bak maupun kolam penampungan air.
+Abatisasi & Biolarvasida
+Menaburkan bubuk larvasida (abate) atau biolarvasida alami (ekstrak daun sirih) pada wadah air yang sulit dikuras.
+Cegah Gigitan Nyamuk
+Menggunakan lotion anti nyamuk, memasang kawat kasa pada ventilasi, memakai kelambu saat tidur, dan tidak menggantung pakaian bekas pakai.
+Sanitasi Lingkungan
+Membersihkan parit atau selokan secara rutin, merawat taman, serta aktif mengikuti kerja bakti kebersihan lingkungan.
+Cek Kebersihan Rumah Anda Hari Ini
+Centang tindakan pencegahan yang sudah Anda lakukan di rumah minggu ini.
+Skor Kebersihan Anda: 0 dari 5 langkah terpenuhi. Yuk mulai langkah 3M Plus!
+Peran Aktif Masyarakat
+Satu rumah yang abai dapat menjadi sumber perkembangbiakan nyamuk yang membahayakan seluruh warga sekitar.
+Pemeriksaan Jentik Mandiri
+Melakukan pemeriksaan jentik di area dalam maupun luar rumah secara rutin setiap minggu.
+Gerakan PSN Serentak
+Berpartisipasi aktif dalam kegiatan Pemberantasan Sarang Nyamuk (PSN) dan kerja bakti bersama warga.
+Menjadi Kader Jumantik
+Turut berperan sebagai kader pemantau jentik dan mengedukasi keluarga serta tetangga di lingkungan sekitar.
+Kesimpulan
+Penerapan 3M Plus secara konsisten dan menyeluruh adalah langkah paling efektif dan berkelanjutan dalam memutus rantai penularan Demam Berdarah Dengue (DBD) demi menciptakan lingkungan yang sehat di tingkat keluarga maupun masyarakat.
+Media Edukasi Kesehatan Masyarakat • Pemberantasan Jentik Nyamuk (3M Plus)
+function updateProgress() {
+const checkboxes = document.querySelectorAll('.task-check');
+let checkedCount = 0;
+checkboxes.forEach(box => {
+if (box.checked) checkedCount++;
+});
+const resultBox = document.getElementById('check-result');
+if (checkedCount === 0) {
+resultBox.textContent = "Skor Kebersihan Anda: 0 dari 5 langkah terpenuhi. Yuk mulai langkah 3M Plus!";
+} else if (checkedCount < 5) {
+resultBox.textContent = Bagus! ${checkedCount} dari 5 langkah sudah terpenuhi. Lengkapi sisanya agar rumah bebas jentik.;
+} else {
+resultBox.textContent = "Luar Biasa! 5 dari 5 langkah terpenuhi. Rumah Anda sudah menerapkan 3M Plus dengan sangat baik!";
+}
+}
+---
+
+### 2. Cara Menyimpan & Mengunggah ke GitHub Pages
+
+Ikuti langkah singkat berikut untuk membuat *website* di atas langsung *online*:
+
+1. **Simpan Kode di Laptop:**
+   * Buka aplikasi **Notepad** (atau VS Code).
+   * Tempel (*paste*) seluruh kode di atas.
+   * Klik **File > Save As**, ubah *Save as type* menjadi **All Files**, lalu beri nama **`index.html`**.
+2. **Buat Repository di GitHub:**
+   * Masuk ke akun [GitHub](https://github.com) Anda.
+   * Klik tombol **+** di pojok kanan atas, lalu pilih **New repository**.
+   * Isi **Repository name** (misalnya: `penyuluhan-3m-plus`), pilih **Public**, lalu klik **Create repository**.
+3. **Upload File:**
+   * Di halaman repository baru Anda, klik tulisan **uploading an existing file**.
+   * Seret file `index.html` yang tadi disimpan ke halaman tersebut, lalu klik tombol hijau **Commit changes**.
+4. **Aktifkan Link Website (GitHub Pages):**
+   * Masuk ke tab **Settings** (di bagian atas repository) > pilih menu **Pages** di bilah kiri.
+   * Pada bagian *Branch*, ubah tulisan `None` menjadi **`main`**, lalu klik **Save**.
+   * Tunggu sekitar 1–2 menit lalu *refresh* halaman tersebut. Link *website* aktif Anda akan muncul di bagian atas dan siap dikumpulkan ke dosen.
+
+<FollowUp>
+Jika Anda ingin **menambahkan daftar pustaka** di bagian bawah halaman, **mengubah skema warna**, atau mengalami kendala saat proses **upload ke GitHub**, beri tahu saya agar bisa langsung saya bantu sesuaikan!
+</FollowUp>
